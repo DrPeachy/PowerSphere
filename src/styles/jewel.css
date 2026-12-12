@@ -1,0 +1,788 @@
+.jewel {
+  --jewel-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --jewel-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --glyph: #fff;
+  --glyph-glow: drop-shadow(0 1px 1px rgba(16, 28, 64, 0.85));
+  color: var(--glyph);
+  overflow: visible;
+  transition:
+    transform 0.42s var(--jewel-ease),
+    box-shadow 0.42s var(--jewel-ease);
+}
+
+.jewel.glass {
+  --glyph: #fff;
+  --glyph-glow: drop-shadow(0 1px 1px rgba(16, 28, 64, 0.85));
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.72),
+    inset 0 0 0 2px rgba(8, 12, 22, 0.28),
+    0 8px 18px rgba(20, 30, 60, 0.2),
+    0 1px 3px rgba(20, 30, 60, 0.16);
+}
+
+.jewel.pearl {
+  --glyph: rgba(110, 82, 132, 0.92);
+  --glyph-glow: drop-shadow(0 0.75px 0 rgba(255, 255, 255, 0.65));
+  box-shadow:
+    0 8px 18px rgba(60, 40, 80, 0.22),
+    0 2px 4px rgba(60, 40, 80, 0.12),
+    inset 0 -2px 6px rgba(120, 90, 140, 0.18);
+}
+
+.jewel.jade {
+  --glyph: rgba(38, 92, 78, 0.88);
+  --glyph-glow: drop-shadow(0 0.75px 0 rgba(255, 255, 255, 0.72));
+  box-shadow:
+    0 8px 18px rgba(22, 54, 46, 0.2),
+    0 2px 4px rgba(22, 54, 46, 0.1),
+    inset 0 1px 2px rgba(255, 255, 255, 0.88),
+    inset 0 -3px 7px rgba(84, 136, 120, 0.22);
+}
+
+.jewel.obsidian {
+  --glyph: #ffb547;
+  --glyph-glow: drop-shadow(0 0 6px rgba(255, 160, 50, 0.8));
+  box-shadow:
+    inset 0 0 0 0.75px rgba(255, 255, 255, 0.1),
+    inset 0 -2px 3px rgba(255, 255, 255, 0.08),
+    0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+.jewel.titanium {
+  --glyph: #f2f4f8;
+  --glyph-glow: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55));
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.38),
+    inset 0 -2px 5px rgba(14, 16, 20, 0.48),
+    0 8px 18px rgba(0, 0, 0, 0.32),
+    0 2px 4px rgba(0, 0, 0, 0.18);
+}
+
+.jewel.mercury {
+  --glyph: #1e2430;
+  --glyph-glow: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.75));
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.95),
+    inset 0 -3px 6px rgba(32, 38, 50, 0.35),
+    0 9px 20px rgba(12, 16, 24, 0.32),
+    0 2px 4px rgba(12, 16, 24, 0.18);
+}
+
+.body,
+.layer,
+.sigil,
+.sigil * {
+  pointer-events: none;
+}
+
+.body {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.36s var(--jewel-ease);
+}
+
+.body.on {
+  opacity: 1;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transition:
+    transform 0.42s var(--jewel-ease),
+    opacity 0.42s var(--jewel-ease),
+    filter 0.42s var(--jewel-ease);
+}
+
+.body.glass {
+  background: transparent;
+}
+
+.glass .rim {
+  background: conic-gradient(
+    from 210deg,
+    rgba(255, 255, 255, 0.95),
+    rgba(150, 200, 255, 0.55),
+    rgba(255, 255, 255, 0.15) 30%,
+    rgba(255, 170, 220, 0.5) 48%,
+    rgba(255, 255, 255, 0.9) 58%,
+    rgba(170, 255, 230, 0.45) 75%,
+    rgba(255, 255, 255, 0.95)
+  );
+  -webkit-mask: radial-gradient(closest-side, transparent 86%, #000 97%, transparent 100%);
+  mask: radial-gradient(closest-side, transparent 86%, #000 97%, transparent 100%);
+  opacity: 0.75;
+}
+
+.glass .spec {
+  inset: 16% auto auto 18%;
+  width: 28%;
+  height: 20%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 72%);
+}
+
+.glass .spec-soft {
+  inset: 18% auto auto 16%;
+  width: 36%;
+  height: 26%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0) 70%);
+  opacity: 0;
+}
+
+.glass .caustic {
+  background: radial-gradient(
+    85% 62% at 94% 98%,
+    rgba(255, 255, 255, 0.7),
+    rgba(214, 236, 255, 0.28) 32%,
+    transparent 60%
+  );
+  -webkit-mask: radial-gradient(closest-side, transparent 80%, #000 90%, transparent 100%);
+  mask: radial-gradient(closest-side, transparent 80%, #000 90%, transparent 100%);
+  opacity: 0;
+}
+
+.glass .lip-shadow {
+  background: radial-gradient(70% 60% at 0% 0%, rgba(0, 0, 0, 0.18), transparent 58%);
+  -webkit-mask: radial-gradient(closest-side, transparent 90%, #000 96%, transparent 100%);
+  mask: radial-gradient(closest-side, transparent 90%, #000 96%, transparent 100%);
+  opacity: 0;
+}
+
+.glass .caus {
+  background: radial-gradient(46% 28% at 78% 84%, rgba(230, 244, 255, 0.9), transparent 68%);
+  -webkit-mask: radial-gradient(closest-side, transparent 68%, #000 86%, transparent 100%);
+  mask: radial-gradient(closest-side, transparent 68%, #000 86%, transparent 100%);
+  opacity: 0.85;
+}
+
+.glass-gl {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.body.glass.webgl {
+  background: none;
+}
+
+.body.glass.webgl .glass-gl {
+  opacity: 1;
+}
+
+.body.glass.webgl .layer,
+.jewel.glass:is(:hover, :focus-visible, [aria-pressed="true"]) .body.glass.webgl .layer {
+  opacity: 0;
+}
+
+.jewel.glass:has(.body.glass.webgl) {
+  box-shadow:
+    0 8px 18px rgba(20, 30, 60, 0.2),
+    0 1px 3px rgba(20, 30, 60, 0.16);
+}
+
+.jewel.glass:has(.body.glass.webgl):is(:hover, :focus-visible, [aria-pressed="true"]) {
+  box-shadow:
+    0 4px 10px rgba(20, 30, 60, 0.14),
+    0 1px 2px rgba(20, 30, 60, 0.12);
+}
+
+.stage.dragging .jewel.glass:has(.body.glass.webgl),
+.stage.dragging .jewel.glass:has(.body.glass.webgl):is(:hover, :focus-visible, [aria-pressed="true"]) {
+  box-shadow: none;
+}
+
+.stage:not(.dragging) .jewel.glass.drop-hot {
+  transform: scale(1.03);
+  box-shadow:
+    0 0 18px rgba(186, 220, 255, 0.55),
+    0 6px 14px rgba(20, 30, 60, 0.16);
+}
+
+.body.pearl {
+  overflow: hidden;
+  background: radial-gradient(circle at 38% 30%, #fff 0, #f8f3f5 22%, #e9e1ea 52%, #d2c8d9 82%, #bdb3c6 100%);
+}
+
+.pearl .iri {
+  inset: -10%;
+  border-radius: 0;
+  background: conic-gradient(from 0deg, #ffc2e2, #cbbcff, #a9e2ff, #b9ffe0, #fff0b3, #ffc2e2);
+  mix-blend-mode: multiply;
+  opacity: 0.35;
+  -webkit-mask: radial-gradient(circle at 42% 36%, transparent 18%, #000 72%);
+  mask: radial-gradient(circle at 42% 36%, transparent 18%, #000 72%);
+  transition:
+    transform 1s var(--jewel-ease),
+    opacity 0.6s;
+}
+
+.pearl .spec {
+  inset: 12.5% auto auto 21%;
+  width: 32%;
+  height: 23%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #fff, rgba(255, 255, 255, 0));
+  opacity: 0.95;
+}
+
+/* Mutton-fat White Celadon Jade (羊脂白玉) */
+.body.jade {
+  overflow: hidden;
+  background: radial-gradient(
+    circle at 36% 28%,
+    #ffffff 0%,
+    #f6fbf8 26%,
+    #e3f0ea 58%,
+    #c8ddd4 86%,
+    #b3ccc2 100%
+  );
+}
+
+.jade .glow {
+  background: radial-gradient(
+    circle at 65% 72%,
+    rgba(167, 243, 208, 0.45),
+    rgba(255, 255, 255, 0) 64%
+  );
+  opacity: 0.5;
+}
+
+.jade .spec {
+  inset: 13% auto auto 20%;
+  width: 34%;
+  height: 22%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0));
+  opacity: 0.92;
+}
+
+.body.obsidian {
+  background: radial-gradient(circle at 50% 125%, #30343f, #0c0e13 62%, #07080b);
+}
+
+.obsidian .gloss {
+  inset: 5% 18% auto;
+  height: 39%;
+  border-radius: 50%;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0));
+}
+
+.obsidian .halo {
+  background: radial-gradient(circle, rgba(255, 170, 60, 0.45), rgba(255, 140, 40, 0) 60%);
+  opacity: 0;
+  transform: scale(0.5);
+}
+
+/* Brushed Matte Titanium (磨砂哑光钛) */
+.body.titanium {
+  overflow: hidden;
+  background: radial-gradient(
+    circle at 35% 26%,
+    #8e9299 0%,
+    #686c73 34%,
+    #45484f 70%,
+    #2d3036 100%
+  );
+}
+
+.titanium .sheen {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0) 46%,
+    rgba(0, 0, 0, 0.22) 100%
+  );
+  opacity: 0.85;
+}
+
+.titanium .rim {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.05) 55%, rgba(200, 210, 225, 0.25));
+  -webkit-mask: radial-gradient(closest-side, transparent 91%, #000 97%, transparent 100%);
+  mask: radial-gradient(closest-side, transparent 91%, #000 97%, transparent 100%);
+  opacity: 0.75;
+}
+
+/* Liquid Mercury / Chrome (液态水银) */
+.body.mercury {
+  overflow: hidden;
+  background: radial-gradient(
+    circle at 34% 25%,
+    #ffffff 0%,
+    #eef2f7 20%,
+    #c3ccd9 48%,
+    #788292 76%,
+    #adb6c4 94%,
+    #dce3ec 100%
+  );
+}
+
+.mercury .reflect {
+  inset: 54% 12% 8% 12%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 85%,
+    rgba(255, 255, 255, 0.75),
+    rgba(255, 255, 255, 0) 70%
+  );
+  opacity: 0.8;
+}
+
+.mercury .spec {
+  inset: 11% auto auto 19%;
+  width: 30%;
+  height: 20%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #ffffff, rgba(255, 255, 255, 0) 78%);
+  opacity: 0.98;
+}
+
+.sigil {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  color: var(--glyph);
+  filter: var(--glyph-glow);
+  transition: opacity 0.32s var(--jewel-ease);
+}
+
+.sigil.on {
+  opacity: 1;
+}
+
+.sigil svg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 34%;
+  height: 34%;
+  transform: translate(-50%, -50%);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.35;
+  stroke-linecap: round;
+}
+
+.sigil.plus svg {
+  opacity: 0;
+  transition: opacity 0.28s var(--jewel-ease);
+}
+
+.sigil.plus .arm {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.42s var(--jewel-ease);
+}
+
+.sigil.compass svg {
+  width: 40%;
+  height: 40%;
+  overflow: visible;
+}
+
+.sigil.compass .star {
+  fill: color-mix(in srgb, var(--glyph) 24%, transparent);
+  stroke: var(--glyph);
+  stroke-width: 1.25;
+  transform-origin: 12px 12px;
+  transform: scale(0.55) rotate(-45deg);
+  opacity: 0;
+  transition:
+    transform 0.5s var(--jewel-spring),
+    opacity 0.32s var(--jewel-ease),
+    fill 0.32s var(--jewel-ease);
+}
+
+.sigil.compass .star-core {
+  fill: var(--glyph);
+  stroke: none;
+  transform-origin: 12px 12px;
+  opacity: 0;
+  transform: scale(0.4);
+  transition:
+    transform 0.46s var(--jewel-spring),
+    opacity 0.32s var(--jewel-ease);
+}
+
+.dots i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 11%;
+  height: 11%;
+  border-radius: 50%;
+  background: var(--glyph);
+  box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.35);
+  transform: translate(-50%, -50%);
+  transform-origin: center;
+  transition: transform 0.5s var(--jewel-spring);
+}
+
+.petals {
+  position: absolute;
+  inset: 0;
+}
+
+.petal {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 9%;
+  height: 20%;
+  margin-left: -4.5%;
+  margin-top: -20%;
+  border-radius: 50% 50% 45% 45%;
+  background: linear-gradient(to top, var(--glyph), color-mix(in srgb, white 62%, var(--glyph)));
+  box-shadow: 0 0 6px color-mix(in srgb, var(--glyph) 75%, transparent);
+  transform-origin: 50% 100%;
+  opacity: 0;
+  transition:
+    transform 0.5s var(--jewel-spring),
+    opacity 0.3s var(--jewel-ease);
+}
+
+.petal.p1 { transform: rotate(-45deg) scale(0.2); }
+.petal.p2 { transform: rotate(45deg) scale(0.2); }
+.petal.p3 { transform: rotate(135deg) scale(0.2); }
+.petal.p4 { transform: rotate(225deg) scale(0.2); }
+
+.jewel.glass:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  transform: scale(0.97);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.6),
+    inset 0 0 0 2px rgba(8, 12, 22, 0.22),
+    0 4px 10px rgba(20, 30, 60, 0.14),
+    0 1px 2px rgba(20, 30, 60, 0.12);
+}
+
+.jewel.glass:is(:hover, :focus-visible, [aria-pressed="true"]) .spec {
+  opacity: 0.32;
+}
+
+.jewel.glass:is(:hover, :focus-visible, [aria-pressed="true"]) .spec-soft,
+.jewel.glass:is(:hover, :focus-visible, [aria-pressed="true"]) .caustic,
+.jewel.glass:is(:hover, :focus-visible, [aria-pressed="true"]) .lip-shadow {
+  opacity: 1;
+}
+
+.jewel.pearl:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  transform: scale(1.05);
+  box-shadow:
+    0 12px 24px rgba(60, 40, 80, 0.26),
+    0 0 18px rgba(220, 180, 255, 0.45),
+    inset 0 -2px 6px rgba(120, 90, 140, 0.18);
+}
+
+.jewel.pearl:is(:hover, :focus-visible, [aria-pressed="true"]) .iri {
+  transform: rotate(200deg);
+  opacity: 0.75;
+}
+
+.jewel.pearl:is(:hover, :focus-visible, [aria-pressed="true"]) .spec {
+  transform: translate(12%, 8%) scale(1.15);
+}
+
+.jewel.jade:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  transform: scale(1.05);
+  box-shadow:
+    0 12px 24px rgba(22, 54, 46, 0.24),
+    0 0 18px rgba(167, 243, 208, 0.45),
+    inset 0 1px 2px rgba(255, 255, 255, 0.92),
+    inset 0 -3px 7px rgba(84, 136, 120, 0.22);
+}
+
+.jewel.jade:is(:hover, :focus-visible, [aria-pressed="true"]) .glow {
+  opacity: 0.9;
+  transform: scale(1.08);
+}
+
+.jewel.jade:is(:hover, :focus-visible, [aria-pressed="true"]) .spec {
+  transform: translate(10%, 7%) scale(1.12);
+}
+
+.jewel.obsidian:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  transform: scale(1.05);
+  box-shadow:
+    inset 0 0 0 0.75px rgba(255, 200, 140, 0.25),
+    inset 0 -2px 3px rgba(255, 255, 255, 0.08),
+    0 8px 20px rgba(0, 0, 0, 0.45),
+    0 0 18px rgba(255, 150, 50, 0.25);
+}
+
+.jewel.obsidian:is(:hover, :focus-visible, [aria-pressed="true"]) .halo {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.jewel.titanium:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  transform: scale(1.05);
+  box-shadow:
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.55),
+    inset 0 -2px 5px rgba(14, 16, 20, 0.45),
+    0 12px 24px rgba(0, 0, 0, 0.36),
+    0 0 14px rgba(200, 212, 228, 0.22);
+}
+
+.jewel.titanium:is(:hover, :focus-visible, [aria-pressed="true"]) .sheen {
+  opacity: 1;
+}
+
+.jewel.mercury:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  transform: scale(1.05);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 1),
+    inset 0 -3px 6px rgba(32, 38, 50, 0.32),
+    0 12px 24px rgba(12, 16, 24, 0.36),
+    0 0 18px rgba(226, 236, 248, 0.42);
+}
+
+.jewel.mercury:is(:hover, :focus-visible, [aria-pressed="true"]) .spec {
+  transform: translate(12%, 8%) scale(1.14);
+}
+
+.jewel:is(:hover, :focus-visible, [aria-pressed="true"]) .sigil.plus svg {
+  opacity: 1;
+}
+
+.jewel:is(:hover, :focus-visible, [aria-pressed="true"]) .sigil.plus .arm {
+  stroke-dashoffset: 0;
+}
+
+.jewel:is(:hover, :focus-visible, [aria-pressed="true"]) .sigil.compass .star {
+  opacity: 1;
+  fill: color-mix(in srgb, var(--glyph) 46%, white);
+  transform: scale(1) rotate(0deg);
+}
+
+.jewel:is(:hover, :focus-visible, [aria-pressed="true"]) .sigil.compass .star-core {
+  opacity: 1;
+  transform: scale(1.15);
+}
+
+.jewel:is(:hover, :focus-visible, [aria-pressed="true"]) .dots i:nth-child(1) {
+  transform: translate(calc(-50% - 90%), calc(-50% - 90%));
+}
+
+.jewel:is(:hover, :focus-visible, [aria-pressed="true"]) .dots i:nth-child(2) {
+  transform: translate(calc(-50% + 90%), calc(-50% - 90%));
+}
+
+.jewel:is(:hover, :focus-visible, [aria-pressed="true"]) .dots i:nth-child(3) {
+  transform: translate(calc(-50% - 90%), calc(-50% + 90%));
+}
+
+.jewel:is(:hover, :focus-visible, [aria-pressed="true"]) .dots i:nth-child(4) {
+  transform: translate(calc(-50% + 90%), calc(-50% + 90%));
+}
+
+.jewel:is(:hover, :focus-visible, [aria-pressed="true"]) .petal {
+  opacity: 1;
+}
+
+.jewel:is(:hover, :focus-visible, [aria-pressed="true"]) .petal.p1 {
+  transform: rotate(0deg) translateY(-14%);
+}
+
+.jewel:is(:hover, :focus-visible, [aria-pressed="true"]) .petal.p2 {
+  transform: rotate(90deg) translateY(-14%);
+}
+
+.jewel:is(:hover, :focus-visible, [aria-pressed="true"]) .petal.p3 {
+  transform: rotate(180deg) translateY(-14%);
+}
+
+.jewel:is(:hover, :focus-visible, [aria-pressed="true"]) .petal.p4 {
+  transform: rotate(270deg) translateY(-14%);
+}
+
+.stage.pointer-out:not(.dragging) .sphere:not(.main):hover {
+  transform: none;
+}
+
+.stage.pointer-out:not(.dragging) .orb.focused .sphere:hover {
+  transform: scale(1.05);
+}
+
+.stage.pointer-out:not(.dragging) .jewel:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  transform: none;
+}
+
+.stage.pointer-out:not(.dragging) .jewel.glass:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.72),
+    inset 0 0 0 2px rgba(8, 12, 22, 0.28),
+    0 8px 18px rgba(20, 30, 60, 0.2),
+    0 1px 3px rgba(20, 30, 60, 0.16);
+}
+
+.stage.pointer-out:not(.dragging) .jewel.glass:has(.body.glass.webgl):is(:hover, :focus-visible, [aria-pressed="true"]) {
+  box-shadow:
+    0 8px 18px rgba(20, 30, 60, 0.2),
+    0 1px 3px rgba(20, 30, 60, 0.16);
+}
+
+.stage.pointer-out:not(.dragging) .jewel.glass:is(:hover, :focus-visible, [aria-pressed="true"]) .spec {
+  opacity: 1;
+}
+
+.stage.pointer-out:not(.dragging) .jewel.glass:is(:hover, :focus-visible, [aria-pressed="true"]) .spec-soft,
+.stage.pointer-out:not(.dragging) .jewel.glass:is(:hover, :focus-visible, [aria-pressed="true"]) .lip-shadow {
+  opacity: 0;
+}
+
+.stage.pointer-out:not(.dragging) .jewel.glass:is(:hover, :focus-visible, [aria-pressed="true"]) .caustic {
+  opacity: 0.85;
+}
+
+.stage.pointer-out:not(.dragging) .jewel.pearl:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  box-shadow:
+    0 8px 18px rgba(60, 40, 80, 0.22),
+    0 2px 4px rgba(60, 40, 80, 0.12),
+    inset 0 -2px 6px rgba(120, 90, 140, 0.18);
+}
+
+.stage.pointer-out:not(.dragging) .jewel.pearl:is(:hover, :focus-visible, [aria-pressed="true"]) .iri {
+  transform: none;
+  opacity: 0.35;
+}
+
+.stage.pointer-out:not(.dragging) .jewel.pearl:is(:hover, :focus-visible, [aria-pressed="true"]) .spec {
+  transform: none;
+}
+
+.stage.pointer-out:not(.dragging) .jewel.jade:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  box-shadow:
+    0 8px 18px rgba(22, 54, 46, 0.2),
+    0 2px 4px rgba(22, 54, 46, 0.1),
+    inset 0 1px 2px rgba(255, 255, 255, 0.88),
+    inset 0 -3px 7px rgba(84, 136, 120, 0.22);
+}
+
+.stage.pointer-out:not(.dragging) .jewel.jade:is(:hover, :focus-visible, [aria-pressed="true"]) .glow {
+  opacity: 0.5;
+  transform: none;
+}
+
+.stage.pointer-out:not(.dragging) .jewel.jade:is(:hover, :focus-visible, [aria-pressed="true"]) .spec {
+  transform: none;
+}
+
+.stage.pointer-out:not(.dragging) .jewel.obsidian:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  box-shadow:
+    inset 0 0 0 0.75px rgba(255, 255, 255, 0.1),
+    inset 0 -2px 3px rgba(255, 255, 255, 0.08),
+    0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+.stage.pointer-out:not(.dragging) .jewel.obsidian:is(:hover, :focus-visible, [aria-pressed="true"]) .halo {
+  opacity: 0;
+  transform: scale(0.5);
+}
+
+.stage.pointer-out:not(.dragging) .jewel.titanium:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.38),
+    inset 0 -2px 5px rgba(14, 16, 20, 0.48),
+    0 8px 18px rgba(0, 0, 0, 0.32),
+    0 2px 4px rgba(0, 0, 0, 0.18);
+}
+
+.stage.pointer-out:not(.dragging) .jewel.mercury:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.95),
+    inset 0 -3px 6px rgba(32, 38, 50, 0.35),
+    0 9px 20px rgba(12, 16, 24, 0.32),
+    0 2px 4px rgba(12, 16, 24, 0.18);
+}
+
+.stage.pointer-out:not(.dragging) .jewel.mercury:is(:hover, :focus-visible, [aria-pressed="true"]) .spec {
+  transform: none;
+}
+
+.stage.pointer-out:not(.dragging) .jewel:is(:hover, :focus-visible, [aria-pressed="true"]) .sigil.plus svg {
+  opacity: 0;
+}
+
+.stage.pointer-out:not(.dragging) .jewel:is(:hover, :focus-visible, [aria-pressed="true"]) .sigil.plus .arm {
+  stroke-dashoffset: 1;
+}
+
+.stage.pointer-out:not(.dragging) .jewel:is(:hover, :focus-visible, [aria-pressed="true"]) .sigil.compass .star {
+  opacity: 0;
+  transform: scale(0.55) rotate(-45deg);
+}
+
+.stage.pointer-out:not(.dragging) .jewel:is(:hover, :focus-visible, [aria-pressed="true"]) .sigil.compass .star-core {
+  opacity: 0;
+  transform: scale(0.4);
+}
+
+.stage.pointer-out:not(.dragging) .jewel:is(:hover, :focus-visible, [aria-pressed="true"]) .dots i {
+  transform: translate(-50%, -50%);
+}
+
+.stage.pointer-out:not(.dragging) .jewel:is(:hover, :focus-visible, [aria-pressed="true"]) .petal {
+  opacity: 0;
+}
+
+.stage.pointer-out:not(.dragging) .jewel:is(:hover, :focus-visible, [aria-pressed="true"]) .petal.p1 {
+  transform: rotate(-45deg) scale(0.2);
+}
+
+.stage.pointer-out:not(.dragging) .jewel:is(:hover, :focus-visible, [aria-pressed="true"]) .petal.p2 {
+  transform: rotate(45deg) scale(0.2);
+}
+
+.stage.pointer-out:not(.dragging) .jewel:is(:hover, :focus-visible, [aria-pressed="true"]) .petal.p3 {
+  transform: rotate(135deg) scale(0.2);
+}
+
+.stage.pointer-out:not(.dragging) .jewel:is(:hover, :focus-visible, [aria-pressed="true"]) .petal.p4 {
+  transform: rotate(225deg) scale(0.2);
+}
+
+.stage.dragging .jewel,
+.stage.dragging .jewel .layer,
+.stage.dragging .jewel .sigil,
+.stage.dragging .jewel .sigil *,
+.stage.holding .jewel,
+.stage.holding .jewel .layer,
+.stage.holding .jewel .sigil,
+.stage.holding .jewel .sigil * {
+  transition: none;
+  animation: none;
+}
+
+.stage.dragging .jewel.glass,
+.stage.dragging .jewel.pearl,
+.stage.dragging .jewel.jade,
+.stage.dragging .jewel.obsidian,
+.stage.dragging .jewel.titanium,
+.stage.dragging .jewel.mercury {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb,
+  .sphere,
+  .panel,
+  .clock,
+  .notice,
+  .jewel,
+  .jewel .layer,
+  .jewel .body,
+  .jewel .sigil,
+  .jewel .sigil * {
+    animation: none;
+    transition: none;
+  }
+}
