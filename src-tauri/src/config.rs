@@ -56,13 +56,16 @@ fn default_sphere_style() -> String {
 }
 
 fn known_sphere_style(value: &str) -> bool {
-    matches!(value, "glass" | "pearl" | "obsidian")
+    matches!(
+        value,
+        "glass" | "pearl" | "obsidian" | "jade" | "titanium" | "mercury"
+    )
 }
 
 fn known_glyph(value: &str) -> bool {
     matches!(
         value,
-        "plus" | "dots" | "petals" | "power" | "spark" | "none"
+        "plus" | "dots" | "petals" | "compass" | "none"
     )
 }
 

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Settings from "@lucide/svelte/icons/settings";
   import MainJewel from "./MainJewel.svelte";
   import SphereMark from "./SphereMark.svelte";
   import type { SphereNode } from "./layout";
@@ -95,12 +96,7 @@
       }}
     >
       {#if node.kind === "settings"}
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="12" r="3" />
-          <path
-            d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6.2 6.2l1.6 1.6M16.2 16.2l1.6 1.6M17.8 6.2l-1.6 1.6M7.8 16.2l-1.6 1.6"
-          />
-        </svg>
+        <Settings strokeWidth={1.6} />
       {:else}
         <SphereMark icon={node.icon} label={node.label} hint={sphereHint(node)} />
       {/if}

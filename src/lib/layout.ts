@@ -249,7 +249,8 @@ export function computeLayout(
     maxY = Math.max(maxY, bottom);
   };
   const occupy = (cx: number, cy: number, size: number, labeled: boolean) => {
-    grow(cx - size / 2, cy - size / 2, cx + size / 2, cy + size / 2);
+    const spread = Math.ceil(size * 0.62);
+    grow(cx - spread, cy - spread, cx + spread, cy + spread);
     if (!labeled) {
       return;
     }

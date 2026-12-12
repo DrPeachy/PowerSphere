@@ -3,9 +3,8 @@
  * https://github.com/mrdoob/three.js/blob/r108/examples/js/shaders/FresnelShader.js
  * Copyright three.js authors. SPDX-License-Identifier: MIT
  *
- * The fresnel term follows that shader. The sphere does not fill with a
- * reflected environment: the center stays clear and only the rim, specular
- * and caustic are drawn, so the wallpaper shows through.
+ * Upgraded with chromatic dispersion, dual specular highlights, and internal
+ * caustics so the crystal droplet feels sculptural on both light and dark wallpapers.
  */
 
 const VERT = `#version 300 es
@@ -27,7 +26,7 @@ void main() {
   float R = max(min(uRes.x, uRes.y) * 0.5 - 0.6, 1.0);
   vec2 p = (gl_FragCoord.xy - center) / R;
   float r = length(p);
-  if (r > 1.06) {
+  if (r > 1.05) {
     outColor = vec4(0.0);
     return;
   }
@@ -35,41 +34,54 @@ void main() {
   float z = sqrt(max(1.0 - min(r * r, 1.0), 0.0));
   vec3 N = normalize(vec3(p * uCurve, max(z, 0.045)));
   vec3 I = vec3(0.0, 0.0, -1.0);
-  float fres = clamp(pow(1.0 + dot(I, N), 2.6), 0.0, 1.0);
-  float rimBand = smoothstep(0.90, 0.995, r) * (1.0 - smoothstep(1.0, 1.04, r));
+  float fres = clamp(pow(1.0 + dot(I, N), 2.35), 0.0, 1.0);
+  float rimBand = smoothstep(0.84, 0.992, r) * (1.0 - smoothstep(1.0, 1.04, r));
   float rim = fres * rimBand;
 
   float ang = atan(p.y, p.x);
-  vec3 chroma = vec3(0.62 + 0.38 * cos(ang + 0.2), 0.84, 0.62 + 0.38 * cos(ang + 2.4));
+  vec3 chroma = vec3(
+    0.66 + 0.34 * cos(ang + 0.15),
+    0.82 + 0.18 * sin(ang * 2.0),
+    0.72 + 0.28 * cos(ang + 2.25)
+  );
 
-  vec3 L = normalize(vec3(-0.5, 0.62, 0.6));
+  vec3 L = normalize(vec3(-0.52, 0.64, 0.62));
   float ndh = clamp(dot(N, normalize(L - I)), 0.0, 1.0);
-  float spec = pow(ndh, 240.0);
-  float specSoft = pow(ndh, 32.0) * 0.2;
+  float spec = pow(ndh, 210.0);
+  float specSoft = pow(ndh, 26.0) * 0.28;
 
-  float arc = exp(-pow(ang + 0.9, 2.0) * 7.0);
-  float cauRad = smoothstep(0.64, 0.8, r) * (1.0 - smoothstep(0.9, 0.97, r));
+  vec3 L2 = normalize(vec3(0.58, -0.54, 0.52));
+  float ndh2 = clamp(dot(N, normalize(L2 - I)), 0.0, 1.0);
+  float rimSpec = pow(ndh2, 48.0) * 0.42;
+
+  float arc = exp(-pow(ang + 0.85, 2.0) * 5.8);
+  float cauRad = smoothstep(0.58, 0.78, r) * (1.0 - smoothstep(0.89, 0.97, r));
   float caustic = arc * cauRad;
 
-  float contour = smoothstep(0.96, 0.992, r) * (1.0 - smoothstep(1.0, 1.04, r));
+  float innerVolume = smoothstep(0.0, 0.88, r) * 0.12;
+  float contour = smoothstep(0.955, 0.992, r) * (1.0 - smoothstep(1.0, 1.04, r));
   float ul = smoothstep(0.25, 0.95, dot(normalize(p + vec2(1e-4)), vec2(-0.62, 0.78)));
-  float shade = ul * smoothstep(0.8, 0.9, r) * (1.0 - smoothstep(0.92, 0.98, r));
+  float shade = ul * smoothstep(0.76, 0.9, r) * (1.0 - smoothstep(0.92, 0.98, r));
 
   vec3 rgb = vec3(spec);
   float a = spec;
   rgb += vec3(0.94, 0.97, 1.0) * specSoft;
   a += specSoft;
-  rgb += vec3(0.9, 0.96, 1.0) * rim;
-  a += rim * 0.82;
-  rgb += chroma * rim * 0.4;
-  a += rim * 0.1;
-  rgb += vec3(0.8, 0.94, 1.0) * caustic;
-  a += caustic * 0.8;
+  rgb += vec3(0.78, 0.91, 1.0) * rimSpec;
+  a += rimSpec * 0.7;
+  rgb += vec3(0.92, 0.97, 1.0) * rim;
+  a += rim * 0.86;
+  rgb += chroma * rim * 0.48;
+  a += rim * 0.14;
+  rgb += vec3(0.76, 0.92, 1.0) * caustic;
+  a += caustic * 0.85;
+  rgb += vec3(0.18, 0.26, 0.42) * innerVolume;
+  a += innerVolume;
 
-  float darkA = contour * 0.32;
-  rgb += vec3(0.01, 0.015, 0.03) * darkA;
+  float darkA = contour * 0.36;
+  rgb += vec3(0.01, 0.015, 0.035) * darkA;
   a += darkA;
-  float shadeA = shade * 0.06;
+  float shadeA = shade * 0.08;
   a += shadeA;
 
   outColor = vec4(min(rgb, vec3(1.0)), clamp(a, 0.0, 1.0));
@@ -94,7 +106,7 @@ export function setGlassAway(away: boolean) {
 }
 
 const IDLE_CURVE = 1;
-const PRESSED_CURVE = 0.94;
+const PRESSED_CURVE = 0.92;
 
 export function mountLiquidGlass(canvas: HTMLCanvasElement): () => void {
   const host = canvas.closest(".jewel");

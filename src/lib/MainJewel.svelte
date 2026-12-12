@@ -34,10 +34,21 @@
   <i class="layer iri"></i>
   <i class="layer spec"></i>
 </div>
+<div class="body jade" class:on={sphereStyle === "jade"}>
+  <i class="layer glow"></i>
+  <i class="layer spec"></i>
+</div>
 <div class="body obsidian" class:on={sphereStyle === "obsidian"}>
   <i class="layer halo"></i>
   <i class="layer gloss"></i>
-  <i class="core"></i>
+</div>
+<div class="body titanium" class:on={sphereStyle === "titanium"}>
+  <i class="layer sheen"></i>
+  <i class="layer rim"></i>
+</div>
+<div class="body mercury" class:on={sphereStyle === "mercury"}>
+  <i class="layer reflect"></i>
+  <i class="layer spec"></i>
 </div>
 
 <div class="sigil plus" class:on={mark === "plus"}>
@@ -57,12 +68,12 @@
   <i class="petal p3"></i>
   <i class="petal p4"></i>
 </div>
-<div class="sigil power" class:on={mark === "power"}>
-  <svg viewBox="0 0 24 24" aria-hidden="true">
-    <path class="arc" pathLength="1" d="M8.01 7.25a6.2 6.2 0 1 0 7.98 0" />
-    <path class="stem" pathLength="1" d="M12 12V5.2" />
+<div class="sigil compass" class:on={mark === "compass"} aria-hidden="true">
+  <svg viewBox="0 0 24 24">
+    <path
+      class="star"
+      d="M12 3.2 C12.55 8.6 15.4 11.45 20.8 12 C15.4 12.55 12.55 15.4 12 20.8 C11.45 15.4 8.6 12.55 3.2 12 C8.6 11.45 11.45 8.6 12 3.2 Z"
+    />
+    <circle class="star-core" cx="12" cy="12" r="1.35" />
   </svg>
-</div>
-<div class="sigil spark" class:on={mark === "spark"} aria-hidden="true">
-  <i class="spark"></i>
 </div>

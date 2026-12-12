@@ -29,6 +29,16 @@
     inset 0 -2px 6px rgba(120, 90, 140, 0.18);
 }
 
+.jewel.jade {
+  --glyph: rgba(38, 92, 78, 0.88);
+  --glyph-glow: drop-shadow(0 0.75px 0 rgba(255, 255, 255, 0.72));
+  box-shadow:
+    0 8px 18px rgba(22, 54, 46, 0.2),
+    0 2px 4px rgba(22, 54, 46, 0.1),
+    inset 0 1px 2px rgba(255, 255, 255, 0.88),
+    inset 0 -3px 7px rgba(84, 136, 120, 0.22);
+}
+
 .jewel.obsidian {
   --glyph: #ffb547;
   --glyph-glow: drop-shadow(0 0 6px rgba(255, 160, 50, 0.8));
@@ -36,6 +46,26 @@
     inset 0 0 0 0.75px rgba(255, 255, 255, 0.1),
     inset 0 -2px 3px rgba(255, 255, 255, 0.08),
     0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+.jewel.titanium {
+  --glyph: #f2f4f8;
+  --glyph-glow: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55));
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.38),
+    inset 0 -2px 5px rgba(14, 16, 20, 0.48),
+    0 8px 18px rgba(0, 0, 0, 0.32),
+    0 2px 4px rgba(0, 0, 0, 0.18);
+}
+
+.jewel.mercury {
+  --glyph: #1e2430;
+  --glyph-glow: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.75));
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.95),
+    inset 0 -3px 6px rgba(32, 38, 50, 0.35),
+    0 9px 20px rgba(12, 16, 24, 0.32),
+    0 2px 4px rgba(12, 16, 24, 0.18);
 }
 
 .body,
@@ -205,6 +235,37 @@
   opacity: 0.95;
 }
 
+/* Mutton-fat White Celadon Jade (羊脂白玉) */
+.body.jade {
+  overflow: hidden;
+  background: radial-gradient(
+    circle at 36% 28%,
+    #ffffff 0%,
+    #f6fbf8 26%,
+    #e3f0ea 58%,
+    #c8ddd4 86%,
+    #b3ccc2 100%
+  );
+}
+
+.jade .glow {
+  background: radial-gradient(
+    circle at 65% 72%,
+    rgba(167, 243, 208, 0.45),
+    rgba(255, 255, 255, 0) 64%
+  );
+  opacity: 0.5;
+}
+
+.jade .spec {
+  inset: 13% auto auto 20%;
+  width: 34%;
+  height: 22%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0));
+  opacity: 0.92;
+}
+
 .body.obsidian {
   background: radial-gradient(circle at 50% 125%, #30343f, #0c0e13 62%, #07080b);
 }
@@ -218,21 +279,71 @@
 
 .obsidian .halo {
   background: radial-gradient(circle, rgba(255, 170, 60, 0.45), rgba(255, 140, 40, 0) 60%);
-  opacity: 0.5;
+  opacity: 0;
   transform: scale(0.5);
 }
 
-.obsidian .core {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 14%;
-  height: 14%;
-  margin: -7%;
+/* Brushed Matte Titanium (磨砂哑光钛) */
+.body.titanium {
+  overflow: hidden;
+  background: radial-gradient(
+    circle at 35% 26%,
+    #8e9299 0%,
+    #686c73 34%,
+    #45484f 70%,
+    #2d3036 100%
+  );
+}
+
+.titanium .sheen {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0) 46%,
+    rgba(0, 0, 0, 0.22) 100%
+  );
+  opacity: 0.85;
+}
+
+.titanium .rim {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.05) 55%, rgba(200, 210, 225, 0.25));
+  -webkit-mask: radial-gradient(closest-side, transparent 91%, #000 97%, transparent 100%);
+  mask: radial-gradient(closest-side, transparent 91%, #000 97%, transparent 100%);
+  opacity: 0.75;
+}
+
+/* Liquid Mercury / Chrome (液态水银) */
+.body.mercury {
+  overflow: hidden;
+  background: radial-gradient(
+    circle at 34% 25%,
+    #ffffff 0%,
+    #eef2f7 20%,
+    #c3ccd9 48%,
+    #788292 76%,
+    #adb6c4 94%,
+    #dce3ec 100%
+  );
+}
+
+.mercury .reflect {
+  inset: 54% 12% 8% 12%;
   border-radius: 50%;
-  background: radial-gradient(circle, #fff6e0, #ffb547 55%, #ff8a1f);
-  box-shadow: 0 0 8px 2px rgba(255, 160, 50, 0.75);
-  animation: core-breath 3s ease-in-out infinite;
+  background: radial-gradient(
+    ellipse at 50% 85%,
+    rgba(255, 255, 255, 0.75),
+    rgba(255, 255, 255, 0) 70%
+  );
+  opacity: 0.8;
+}
+
+.mercury .spec {
+  inset: 11% auto auto 19%;
+  width: 30%;
+  height: 20%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #ffffff, rgba(255, 255, 255, 0) 78%);
+  opacity: 0.98;
 }
 
 .sigil {
@@ -266,12 +377,40 @@
   transition: opacity 0.28s var(--jewel-ease);
 }
 
-.sigil.plus .arm,
-.sigil.power .arc,
-.sigil.power .stem {
+.sigil.plus .arm {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
   transition: stroke-dashoffset 0.42s var(--jewel-ease);
+}
+
+.sigil.compass svg {
+  width: 40%;
+  height: 40%;
+  overflow: visible;
+}
+
+.sigil.compass .star {
+  fill: color-mix(in srgb, var(--glyph) 24%, transparent);
+  stroke: var(--glyph);
+  stroke-width: 1.25;
+  transform-origin: 12px 12px;
+  transform: scale(0.55) rotate(-45deg);
+  opacity: 0;
+  transition:
+    transform 0.5s var(--jewel-spring),
+    opacity 0.32s var(--jewel-ease),
+    fill 0.32s var(--jewel-ease);
+}
+
+.sigil.compass .star-core {
+  fill: var(--glyph);
+  stroke: none;
+  transform-origin: 12px 12px;
+  opacity: 0;
+  transform: scale(0.4);
+  transition:
+    transform 0.46s var(--jewel-spring),
+    opacity 0.32s var(--jewel-ease);
 }
 
 .dots i {
@@ -316,25 +455,6 @@
 .petal.p3 { transform: rotate(135deg) scale(0.2); }
 .petal.p4 { transform: rotate(225deg) scale(0.2); }
 
-.sigil.power .arc,
-.sigil.power .stem {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-}
-
-.sigil.spark i {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 16%;
-  height: 16%;
-  margin: -8%;
-  border-radius: 50%;
-  background: radial-gradient(circle, #fff, var(--glyph) 58%, transparent 72%);
-  box-shadow: 0 0 10px var(--glyph);
-  animation: core-breath 3.2s ease-in-out infinite;
-}
-
 .jewel.glass:is(:hover, :focus-visible, [aria-pressed="true"]) {
   transform: scale(0.97);
   box-shadow:
@@ -371,6 +491,24 @@
   transform: translate(12%, 8%) scale(1.15);
 }
 
+.jewel.jade:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  transform: scale(1.05);
+  box-shadow:
+    0 12px 24px rgba(22, 54, 46, 0.24),
+    0 0 18px rgba(167, 243, 208, 0.45),
+    inset 0 1px 2px rgba(255, 255, 255, 0.92),
+    inset 0 -3px 7px rgba(84, 136, 120, 0.22);
+}
+
+.jewel.jade:is(:hover, :focus-visible, [aria-pressed="true"]) .glow {
+  opacity: 0.9;
+  transform: scale(1.08);
+}
+
+.jewel.jade:is(:hover, :focus-visible, [aria-pressed="true"]) .spec {
+  transform: translate(10%, 7%) scale(1.12);
+}
+
 .jewel.obsidian:is(:hover, :focus-visible, [aria-pressed="true"]) {
   transform: scale(1.05);
   box-shadow:
@@ -385,20 +523,49 @@
   transform: scale(1);
 }
 
-.jewel.obsidian:is(:hover, :focus-visible, [aria-pressed="true"]) .core {
-  animation: none;
+.jewel.titanium:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  transform: scale(1.05);
+  box-shadow:
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.55),
+    inset 0 -2px 5px rgba(14, 16, 20, 0.45),
+    0 12px 24px rgba(0, 0, 0, 0.36),
+    0 0 14px rgba(200, 212, 228, 0.22);
+}
+
+.jewel.titanium:is(:hover, :focus-visible, [aria-pressed="true"]) .sheen {
   opacity: 1;
-  transform: scale(0.45);
+}
+
+.jewel.mercury:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  transform: scale(1.05);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 1),
+    inset 0 -3px 6px rgba(32, 38, 50, 0.32),
+    0 12px 24px rgba(12, 16, 24, 0.36),
+    0 0 18px rgba(226, 236, 248, 0.42);
+}
+
+.jewel.mercury:is(:hover, :focus-visible, [aria-pressed="true"]) .spec {
+  transform: translate(12%, 8%) scale(1.14);
 }
 
 .jewel:is(:hover, :focus-visible, [aria-pressed="true"]) .sigil.plus svg {
   opacity: 1;
 }
 
-.jewel:is(:hover, :focus-visible, [aria-pressed="true"]) .sigil.plus .arm,
-.jewel:is(:hover, :focus-visible, [aria-pressed="true"]) .sigil.power .arc,
-.jewel:is(:hover, :focus-visible, [aria-pressed="true"]) .sigil.power .stem {
+.jewel:is(:hover, :focus-visible, [aria-pressed="true"]) .sigil.plus .arm {
   stroke-dashoffset: 0;
+}
+
+.jewel:is(:hover, :focus-visible, [aria-pressed="true"]) .sigil.compass .star {
+  opacity: 1;
+  fill: color-mix(in srgb, var(--glyph) 46%, white);
+  transform: scale(1) rotate(0deg);
+}
+
+.jewel:is(:hover, :focus-visible, [aria-pressed="true"]) .sigil.compass .star-core {
+  opacity: 1;
+  transform: scale(1.15);
 }
 
 .jewel:is(:hover, :focus-visible, [aria-pressed="true"]) .dots i:nth-child(1) {
@@ -435,13 +602,6 @@
 
 .jewel:is(:hover, :focus-visible, [aria-pressed="true"]) .petal.p4 {
   transform: rotate(270deg) translateY(-14%);
-}
-
-.jewel:is(:hover, :focus-visible, [aria-pressed="true"]) .sigil.spark i {
-  animation: none;
-  opacity: 1;
-  transform: scale(1.85);
-  box-shadow: 0 0 16px 4px var(--glyph);
 }
 
 .stage.pointer-out:not(.dragging) .sphere:not(.main):hover {
@@ -499,6 +659,23 @@
   transform: none;
 }
 
+.stage.pointer-out:not(.dragging) .jewel.jade:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  box-shadow:
+    0 8px 18px rgba(22, 54, 46, 0.2),
+    0 2px 4px rgba(22, 54, 46, 0.1),
+    inset 0 1px 2px rgba(255, 255, 255, 0.88),
+    inset 0 -3px 7px rgba(84, 136, 120, 0.22);
+}
+
+.stage.pointer-out:not(.dragging) .jewel.jade:is(:hover, :focus-visible, [aria-pressed="true"]) .glow {
+  opacity: 0.5;
+  transform: none;
+}
+
+.stage.pointer-out:not(.dragging) .jewel.jade:is(:hover, :focus-visible, [aria-pressed="true"]) .spec {
+  transform: none;
+}
+
 .stage.pointer-out:not(.dragging) .jewel.obsidian:is(:hover, :focus-visible, [aria-pressed="true"]) {
   box-shadow:
     inset 0 0 0 0.75px rgba(255, 255, 255, 0.1),
@@ -507,12 +684,27 @@
 }
 
 .stage.pointer-out:not(.dragging) .jewel.obsidian:is(:hover, :focus-visible, [aria-pressed="true"]) .halo {
-  opacity: 0.5;
+  opacity: 0;
   transform: scale(0.5);
 }
 
-.stage.pointer-out:not(.dragging) .jewel.obsidian:is(:hover, :focus-visible, [aria-pressed="true"]) .core {
-  animation: core-breath 3s ease-in-out infinite;
+.stage.pointer-out:not(.dragging) .jewel.titanium:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.38),
+    inset 0 -2px 5px rgba(14, 16, 20, 0.48),
+    0 8px 18px rgba(0, 0, 0, 0.32),
+    0 2px 4px rgba(0, 0, 0, 0.18);
+}
+
+.stage.pointer-out:not(.dragging) .jewel.mercury:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.95),
+    inset 0 -3px 6px rgba(32, 38, 50, 0.35),
+    0 9px 20px rgba(12, 16, 24, 0.32),
+    0 2px 4px rgba(12, 16, 24, 0.18);
+}
+
+.stage.pointer-out:not(.dragging) .jewel.mercury:is(:hover, :focus-visible, [aria-pressed="true"]) .spec {
   transform: none;
 }
 
@@ -520,10 +712,18 @@
   opacity: 0;
 }
 
-.stage.pointer-out:not(.dragging) .jewel:is(:hover, :focus-visible, [aria-pressed="true"]) .sigil.plus .arm,
-.stage.pointer-out:not(.dragging) .jewel:is(:hover, :focus-visible, [aria-pressed="true"]) .sigil.power .arc,
-.stage.pointer-out:not(.dragging) .jewel:is(:hover, :focus-visible, [aria-pressed="true"]) .sigil.power .stem {
+.stage.pointer-out:not(.dragging) .jewel:is(:hover, :focus-visible, [aria-pressed="true"]) .sigil.plus .arm {
   stroke-dashoffset: 1;
+}
+
+.stage.pointer-out:not(.dragging) .jewel:is(:hover, :focus-visible, [aria-pressed="true"]) .sigil.compass .star {
+  opacity: 0;
+  transform: scale(0.55) rotate(-45deg);
+}
+
+.stage.pointer-out:not(.dragging) .jewel:is(:hover, :focus-visible, [aria-pressed="true"]) .sigil.compass .star-core {
+  opacity: 0;
+  transform: scale(0.4);
 }
 
 .stage.pointer-out:not(.dragging) .jewel:is(:hover, :focus-visible, [aria-pressed="true"]) .dots i {
@@ -550,18 +750,10 @@
   transform: rotate(225deg) scale(0.2);
 }
 
-.stage.pointer-out:not(.dragging) .jewel:is(:hover, :focus-visible, [aria-pressed="true"]) .sigil.spark i {
-  animation: core-breath 3.2s ease-in-out infinite;
-  transform: none;
-  box-shadow: 0 0 10px var(--glyph);
-}
-
 .stage.dragging .jewel,
 .stage.dragging .jewel .layer,
 .stage.dragging .jewel .sigil,
 .stage.dragging .jewel .sigil *,
-.stage.dragging .jewel .core,
-.stage.dragging .jewel .spark,
 .stage.holding .jewel,
 .stage.holding .jewel .layer,
 .stage.holding .jewel .sigil,
@@ -572,20 +764,11 @@
 
 .stage.dragging .jewel.glass,
 .stage.dragging .jewel.pearl,
-.stage.dragging .jewel.obsidian {
+.stage.dragging .jewel.jade,
+.stage.dragging .jewel.obsidian,
+.stage.dragging .jewel.titanium,
+.stage.dragging .jewel.mercury {
   transform: none;
-}
-
-@keyframes core-breath {
-  0%,
-  100% {
-    opacity: 0.65;
-    transform: scale(0.85);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.1);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -598,9 +781,7 @@
   .jewel .layer,
   .jewel .body,
   .jewel .sigil,
-  .jewel .sigil *,
-  .jewel .core,
-  .jewel .spark {
+  .jewel .sigil * {
     animation: none;
     transition: none;
   }

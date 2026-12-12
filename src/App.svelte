@@ -95,6 +95,7 @@
   class:dragging={shellMotion.dragging}
   class:holding={shellMotion.holding}
   class:pointer-out={shellMotion.nativeHover === false}
+  data-theme={appConfig.sphereLook}
   style:transform={shellMotion.pin.x !== 0 || shellMotion.pin.y !== 0
     ? `translate3d(${shellMotion.pin.x}px, ${shellMotion.pin.y}px, 0)`
     : undefined}
